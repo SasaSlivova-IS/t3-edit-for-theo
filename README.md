@@ -14,18 +14,20 @@ The code is on the `captains` branch in [`t3code/`](t3code), based on `v0.1.17-n
 
 ## What you can do
 
-- **Make a thread captain.** Right-click it and open **Captain of ▸**, then pick a group. Or drag the thread onto a group's title. A member can captain its own group.
+- **Make a thread captain.** Drag a group onto a thread that isn't in a group, and the thread becomes its captain. Drag more groups onto it, or onto its card, to give it several. Or right-click the thread and open **Captain of ▸**, which also works for a member of the group.
 - **Make a thread project manager.** Pick **Assign as project manager**, or drag the thread onto the seat under the Inbox. Only a thread in that project can take its seat.
-- **Take a role away.** Use **Remove as captain** or **Remove as project manager** in the thread's menu, or **Captain of ▸** again.
+- **Take a role away.** Pull a captain's card out of its block. Or use **Remove as captain** or **Remove as project manager** in the thread's menu.
 - **Undo it.** Press Cmd+Z (Ctrl+Z on Windows) within five seconds of a drag. Undo puts back a reorder, a group join or leave, a moved captain block, or a role taken by drag. A thread that left its group to take a role goes back into it.
 - **See who leads what.** A captain's card sits on top of its groups, and the card and groups read as one block. The card shows an anchor, a dot in each group's color, and `Groups · Threads`. The manager wears a crown in a warm outline.
-- **Move a block.** Grab the captain's card or its first group's title, and the captain moves with all its groups. Blocks can't be split by dropping something between their groups.
+- **Move a block.** Grab the first group's title, and the captain moves with all its groups. Drop that title on another thread to hand all of them over. Blocks can't be split by dropping something between their groups.
 - **See who led what.** Hover the anchor or crown. The card lists what the thread leads now, what it led before and for how long, and how many threads it launched and messages it sent as captain. A thread that gave up its role keeps a gray mark. A thread that was captain once and manager later shows both.
 - **Answer from one place.** Captains and managers post decisions, blockers, and results to review to the **Inbox** page. Search it, filter by open or done, by who posted it, by kind, and by project, then reply, pick a choice, or dismiss. A worker's question links straight to the thread that asked it.
 - **Answer questions where they're asked.** When an agent asks a question, the box with its options shows in the response, at the point it asked, as well as above the composer. The chat scrolls you to it, and to each next question.
 - **Ask an agent.** `t3_thread_promote` makes a thread captain of a group or project manager. Agents only promote when you ask, or when the work they lead needs it.
 
 Nothing becomes a captain on its own. A group has one captain and a project one manager. Taking a role takes it from whoever held it, and their history keeps the record.
+
+<img src="assets/screenshots/captain-blocks.png" alt="With group tint on: 2 group Captain leads Pong test B and Parallel pong tests in one tinted block, single group captain leads Subagent pong test in another, and Past Captain sits below as a loose thread with a gray anchor." width="320">
 
 ![Thread menu with Captain of open, listing three groups, and Assign as project manager below it](assets/screenshots/thread-menu.png)
 
@@ -85,11 +87,10 @@ A group every member has left doesn't count, so a captain whose other group empt
 
 ## Changes to how groups already behave
 
-- **Dropping a thread on a group's title makes it the captain.** Dropping it between a group's threads still adds it to the group.
+- **Dropping a group on a thread makes the thread its captain.** Dropping a thread on a group's title or between its threads still adds it to the group.
 - **A captain or manager is never in a group.** Taking a role takes the thread out of its group, unpins it, and un-settles it.
 - **Leads keep their own place.** Pin and Snooze are hidden for captains and managers, and group-wide pin, snooze and settle pass them by. Settle a lead directly to step it away. Auto-settle skips leads.
 - **Working threads leave their group for Working**, like settled threads, and keep a chip with the group's name and color that leads back to it. The group heading shows `⟳ working · total`.
-- **A group heading stops at the last group.** Groups list before loose threads, so a dragged heading no longer floats over them.
 - **The group menu has no Captain list.** Captains are chosen from the thread, so the menu doesn't have to list every thread.
 - **Forks, handoffs and moves don't copy a role.** A role has one holder.
 
