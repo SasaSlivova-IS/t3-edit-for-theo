@@ -10,7 +10,7 @@ This change gives groups a chain of command. A thread can **captain** one or mor
 
 The code is on the `captains` branch in [`t3code/`](t3code), based on `v0.1.17-nightly.20261219.6451`.
 
-<img src="assets/screenshots/sidebar.png" alt="Sidebar with the project manager seat, then a captain card for 2 group Captain sitting on top of its group, Pong test B, followed by loose threads." width="300">
+<img src="assets/screenshots/sidebar.png" alt="Sidebar: Needs you at the top, split into Project manager, Captains and Workers, then the project manager seat, then two captains on top of their groups." width="300">
 
 ## What you can do
 
@@ -18,6 +18,8 @@ The code is on the `captains` branch in [`t3code/`](t3code), based on `v0.1.17-n
 - **Make a thread project manager.** Pick **Assign as project manager**, or drag the thread onto its seat above the thread list. Only a thread in that project can take its seat.
 - **Take a role away.** Pull a captain's card out of its block. Or use **Remove as captain** or **Remove as project manager** in the thread's menu. A captain also stops being one once every thread in the groups it leads is settled; settling or unsettling later doesn't bring the role back.
 - **Turn roles off.** Settings → Labs → Thread groups → **Captains and project managers**. Off makes every captain and manager an ordinary thread and stops anything from taking a role. Turning it back on brings none of them back.
+
+  <img src="assets/screenshots/labs.png" alt="Settings, Labs: Thread groups switched on, and nested under it, Captains and project managers switched on" width="620">
 - **Undo it.** Press Cmd+Z (Ctrl+Z on Windows) within five seconds of a drag. Undo puts back a reorder, a group join or leave, a moved captain block, or a role taken by drag. A thread that left its group to take a role goes back into it.
 - **See who leads what.** A captain's card sits on top of its groups, and the card and groups read as one block. The card shows an anchor, a dot in each group's color, and `Groups · Threads`. The manager wears a crown in a warm outline.
 - **Move a block.** Grab the first group's title, and the captain moves with all its groups. Drop that title on another thread to hand all of them over. Blocks can't be split by dropping something between their groups.
@@ -28,25 +30,38 @@ The code is on the `captains` branch in [`t3code/`](t3code), based on `v0.1.17-n
 
 Nothing becomes a captain on its own. A group has one captain and a project one manager. Taking a role takes it from whoever held it, and their history keeps the record.
 
-<img src="assets/screenshots/captain-blocks.png" alt="With group tint on: 2 group Captain leads Pong test B and Parallel pong tests in one tinted block, single group captain leads Subagent pong test in another, and Past Captain sits below as a loose thread with a gray anchor." width="320">
+<img src="assets/screenshots/captain-blocks.png" alt="The manager seat with Acme web manager in a warm outline, then Lead the checkout redesign with an anchor, leading Page speed and Checkout flow as one block." width="300">
 
-![Thread menu with Captain of open, listing three groups, and Assign as project manager below it](assets/screenshots/thread-menu.png)
+<img src="assets/screenshots/thread-menu.png" alt="Thread menu with Captain of open, listing Checkout flow and Page speed, and Assign as project manager below it" width="500">
 
-![Role card for 2 group Captain: currently leads Pong test B, and its history lists earlier captaincies with how long each lasted](assets/screenshots/role-card.png)
+<img src="assets/screenshots/role-card.png" alt="Role card for Lead the checkout redesign: currently leads Checkout flow and Page speed, with its history and how many threads it launched and messages it sent" width="340">
 
 ## Needs you
 
-**Needs you** sits at the top of the sidebar whenever something waits on you, with a count. It has two parts:
+**Needs you** sits at the top of the sidebar whenever something waits on you, with a count. It lists two kinds of rows:
 
-- **Asks you** fills by itself: every thread with an open question box (A, B, C, D…) or an approval. It leaves the list once you answer.
-- **Reports** follow a rule you set in **Settings → Threads → Agent reports**: Off (the default), Finished work, Finished work and blockers, or Custom with your own words. Each project can override it. Agents read the rule at the start of each turn, and when their final reply fits it they call `t3_report_to_user` with `finished` (the work is done) or `state` (where it stands). They write nothing extra: the row is that turn's reply, marked **Finished** or **Update**.
+- **Asks** fill by themselves: every thread with an open question box (A, B, C, D…) or an approval. A row leaves the list once you answer.
+- **Reports** follow a rule you set in **Settings → Threads → Agent reports**: Off (the default), Finished work, Finished work and blockers, or Custom with your own words. Each project can override it. Agents read the rule at the start of each turn, and when their final reply fits it they call `t3_report_to_user` with `finished` (the work is done) or `state` (where it stands). They write nothing extra: the row is that turn's reply, marked **Done** or **Update**.
   - Clicking it opens the chat at that reply and highlights its first words, even when later turns have pushed it far up.
   - It stays until you write in that thread or dismiss it with the × on the row. Opening the thread doesn't clear it, and neither does a later turn that an agent or a scheduled check starts.
   - Subagents don't report; their parent thread does.
 
-Each row shows the thread, what kind it is, and how long it has waited, oldest first.
+The rows are split by who is waiting, each part in its own color: the **Project manager** (crown, warm), **Captains** (anchor, blue), and **Workers**, every other thread. A worker in a group shows a dot in the group's color and the group's name. In each part, asks come before reports, oldest first.
 
-- It follows the sidebar's project filter. With several projects in view, chips under the heading narrow it further. The choice is remembered.
+<img src="assets/screenshots/needs-you.png" alt="Needs you with 7 items. Project manager: Acme web manager, Update. Captains: API reference pass, Input. Workers: Payment form validation with a violet dot for Checkout flow, Fix the login redirect, Release notes for 2.4, Rebuild the search index, and Migrate the docs theme with an amber dot for Docs migration." width="300">
+
+The filter button next to the count opens a menu with checkboxes. Under **Who**, tick any of Project manager, Captains and Workers; under **Kind**, Asks and Reports. **Everyone** and **All kinds** tick every box again. While something is unticked, a line under the heading says what is shown, with **Clear**. The choice is remembered.
+
+<img src="assets/screenshots/needs-you-filter.png" alt="The filter menu: under Who, Project manager and Captains are ticked and Workers is not; under Kind, Asks and Reports are both ticked. Each line has a count." width="300">
+
+<img src="assets/screenshots/agent-reports.png" alt="Settings, Threads: Agent reports set to Finished work and blockers" width="620">
+
+![After clicking the Release notes for 2.4 report: the chat opens on that reply with its first word, Done, highlighted, and the report stays in the list](assets/screenshots/report-jump.png)
+
+Each row shows the thread, its project when more than one is in view, and how long it has waited. The status on the right uses the same word, icon and color as the thread's own row: **Input** for a question, **Approval**, **Done** for finished work, and **Update** for a state report.
+
+- It follows the sidebar's project filter, so it shows the projects you're looking at.
+- It follows the sidebar's search too: while you search, it lists only the threads the search finds.
 - Click the heading to fold it.
 - Cmd+Shift+U (Ctrl+Shift+U on Windows and Linux) opens the next thread that needs you, after the one you're in. Command palette → **Go to the thread that needs you longest** does the same from anywhere.
 - Nothing is copied. The list reads each thread's own state, so it can't go stale.
@@ -145,7 +160,8 @@ The fork builds as its own desktop app, **T3 Code (Captains)**, which installs b
 - **The real app on a MacBook Air**, in a dev instance with its own home directory, driven by headless Chromium:
   - **Questions:** a three-question `AskUserQuestion`, answered in the response, in the composer after scrolling away, and in the response again. Both boxes stayed in step, and the agent replied with all three answers.
   - **Dragging:** one captain block dragged above another, a captain's card used as the handle, a loose thread dropped into a group, and a heading pulled past the last group. Cmd+Z restored the exact previous order each time.
-  - Every screenshot here is from those runs.
+  - The question and drag screenshots are from those runs.
+- **A fresh dev instance on the Linux server** with throwaway projects, threads on the free Replay provider, and headless Chromium: the sidebar, Needs you, the report jump, the thread menu, the role card and the settings screenshots.
 - **Reviewed by five Sonnet 5.5 subagents.** One each covered server lifecycle, MCP tools and subagents, sidebar actions, the Inbox and questions, and cross-surface gaps. The fixes above came out of that review. Two more argued for a richer Inbox and for none at all; Needs you came out of that.
 - **In daily use** on a Linux server, a Windows PC and two Macs, all on the Captains build.
 - **Checks.** `vp check` on the whole workspace passes: format, lint, types and the Effect rules.
